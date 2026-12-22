@@ -1,0 +1,20 @@
+name: Duplicate code
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  jscpd:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # Fails when duplication rises above the threshold in .jscpd.json
+      - name: Duplicate code (jscpd)
+        run: npx --yes jscpd@4.3.0
